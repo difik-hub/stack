@@ -249,11 +249,11 @@ h2{margin:0;font-size:clamp(28px,3.2vw,40px);line-height:1.08;font-weight:700;le
   <form class="surface" id="reqForm" novalidate>
     <div class="frow">
       <label class="fld"><span>Имя</span><input name="имя" maxlength="40" required autocomplete="name"></label>
-      <label class="fld"><span>Телефон или телеграм</span><input name="контакт" maxlength="60" required autocomplete="tel"></label>
+      <label class="fld"><span>Куда написать (телеграм или номер)</span><input name="контакт" maxlength="60" required autocomplete="tel"></label>
     </div>
     <label class="fld"><span>Пара слов о задаче</span><textarea name="задача" rows="4" maxlength="800"></textarea></label>
     <input name="mail" tabindex="-1" autocomplete="off" aria-hidden="true" class="trap">
-    <div class="fbar"><button class="btn" type="submit">Отправить</button><span class="fnote" id="reqNote" aria-live="polite">Придёт нам в телеграм. Ответим текстом.</span></div>
+    <div class="fbar"><button class="btn" type="submit">Отправить</button><span class="fnote" id="reqNote" aria-live="polite">Ответим сообщением, звонить не будем. Обычно в течение часа, с 9 до 22.</span></div>
   </form>
 </div></section>
 
@@ -315,7 +315,7 @@ h2{margin:0;font-size:clamp(28px,3.2vw,40px);line-height:1.08;font-weight:700;le
     if(!ok){n.textContent='Заполните имя и контакт.';return}
     var d=new FormData(f),b=f.querySelector('button[type=submit]');b.disabled=true;n.textContent='Отправляем…';
     fetch('https://bot-demo-forka.vercel.app/api/zayavka',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({имя:d.get('имя'),контакт:d.get('контакт'),задача:d.get('задача'),услуга:'со страницы «Как работаем»',mail:d.get('mail')})})
-      .then(function(r){return r.json()}).then(function(r){n.textContent=r&&r.ok?'Спасибо. Ответим в тот же день.':(r&&r.беда)||'Не отправилось. Напишите в телеграм.';if(r&&r.ok)f.reset()})
+      .then(function(r){return r.json()}).then(function(r){n.textContent=r&&r.ok?'Получили. Напишем вам сообщением, звонить не будем.':(r&&r.беда)||'Не отправилось. Напишите в телеграм.';if(r&&r.ok)f.reset()})
       .catch(function(){n.textContent='Нет связи с сервером. Напишите в телеграм.'}).then(function(){b.disabled=false})});
 })();
 </script>
