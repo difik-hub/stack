@@ -215,7 +215,7 @@ td b{font-variant-numeric:tabular-nums}
   <h1>Услуги и цены</h1>
   <p class="sub">Сумму называем до начала и держим. Что вылезет в процессе — наша забота, не ваша доплата. <b>Сначала макет, потом деньги.</b></p>
   <div class="jump" id="jump"></div>
-  <p class="sub"><a href="/avtomatizaciya" style="text-decoration:underline;text-underline-offset:4px">Доработки действующих сайтов и автоматизация заявок</a></p>
+  <p class="sub">Для действующего сайта можно отдельно заказать подключение заявок к CRM.</p>
 </section>
 </div>
 
@@ -261,7 +261,8 @@ td b{font-variant-numeric:tabular-nums}
       <label class="fld"><span>Имя</span><input name="имя" maxlength="40" required autocomplete="name"></label>
       <label class="fld"><span>Куда написать (телеграм или номер)</span><input name="контакт" maxlength="60" required autocomplete="tel"></label>
     </div>
-    <label class="fld"><span>Пара слов о задаче</span><textarea name="задача" id="fTask" rows="4" maxlength="800"></textarea></label>
+    <p class="fnote" id="fSummary" aria-live="polite"></p>
+    <label class="fld"><span>Пара слов о задаче</span><textarea name="задача" rows="4" maxlength="800"></textarea></label>
     <input name="mail" tabindex="-1" autocomplete="off" aria-hidden="true" class="trap">
     <div class="fbar"><button class="btn" type="submit">Отправить</button><span class="fnote" id="reqNote" aria-live="polite">Ответим сообщением, звонить не будем. Обычно в течение часа, с 9 до 22.</span></div>
   </form>
@@ -329,9 +330,19 @@ td b{font-variant-numeric:tabular-nums}
      draft:true,
      opts:[['Пуш-уведомления',6000,'Сообщение на телефон тем, кто установил'],['Консультация: как попасть в App Store и Google Play',3000,'Час текстом или голосом: аккаунты разработчика, что потребуют, подводные камни для России'],['Сборка под App Store и Google Play',15000,'Оборачиваем в нативную оболочку и готовим сборки; аккаунты разработчика и их оплата — ваши'],['Публикация в RuStore',8000,'Страница в магазине и сборка под него'],['Правки три месяца',4000,'Экраны и тексты по просьбе'],['Срочно, за 6 дней',6000,'Берём вне очереди',{days:6}]]}
   ];
+  S.splice(1,0,{
+    id:'crm',name:'CRM и автоматизация заявок',price:29000,days:7,duration:'5–7 рабочих дней',
+    p:'Подключим одну форму вашего сайта к одной CRM. Менеджер получит контакт клиента, задачу и источник заявки в карточке.',
+    inc:['Одна действующая форма и одна CRM','Передача контакта, текста, источника и параметров расчёта, если форма их собирает','Одно уведомление менеджеру','Проверка доставки, повторов и ошибок','Инструкция и 14 календарных дней на исправление ошибок внедрения после сдачи'],
+    exc:['Подписки сервисов','Дополнительные формы, новый калькулятор или ИИ-помощник'],
+    need:'Ссылка на форму, название CRM и доступы для настройки. Срок начинается после согласования сценария и получения доступов.',
+    faq:[['Можно без нового сайта?','Да. Подключаем форму на вашем действующем сайте.'],['Можно настроить весь отдел продаж?','Да. Настройку воронок, ролей и задач оцениваем отдельно.']],
+    opts:[]
+  });
   var MAIN='/';
   function fmt(n){return n.toLocaleString('ru-RU').replace(/ /g,' ')+' ₽'}
   function pl(n){return n+' '+(n%10==1&&n%100!=11?'день':(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?'дня':'дней'))}
+  function duration(s,days){return s.duration||pl(days)}
   function esc(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML}
 
   // якоря
@@ -340,21 +351,24 @@ td b{font-variant-numeric:tabular-nums}
   // услуги подробно
   document.getElementById('svc').innerHTML=S.map(function(s){
     return '<article class="svc" id="'+s.id+'"><div><h3>'+esc(s.name)+'</h3><p class="p">'+esc(s.p)+'</p>'+
-      '<div class="meta"><span class="price">'+fmt(s.price)+(s.old?'<s>'+fmt(s.old)+'</s>':'')+'</span><span>'+pl(s.days)+'</span><span>макет до оплаты</span></div>'+
-      '<div class="cta"><a class="btn" href="#calc" data-pick="'+s.id+'">Посчитать с опциями</a><a class="more" href="#order" data-pick="'+s.id+'">Сразу заказать</a></div>'+
+      '<div class="meta"><span class="price">'+fmt(s.price)+(s.old?'<s>'+fmt(s.old)+'</s>':'')+'</span><span>'+duration(s,s.days)+'</span>'+(s.id==='crm'?'':'<span>макет до оплаты</span>')+'</div>'+
+      (s.id==='crm'?'<div class="cta"><a class="btn" href="#order" data-pick="crm">Заказать подключение</a><a class="more" href="/avtomatizaciya">Демо и другие услуги CRM</a></div>':'<div class="cta"><a class="btn" href="#calc" data-pick="'+s.id+'">Посчитать с опциями</a><a class="more" href="#order" data-pick="'+s.id+'">Сразу заказать</a></div>')+
       '</div>'+
       '<div class="grps">'+
       '<details class="grp"><summary>Что входит<i>'+s.inc.length+'</i></summary><ul>'+s.inc.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></details>'+
       '<details class="grp no"><summary>Что не входит<i>'+s.exc.length+'</i></summary><ul>'+s.exc.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></details>'+
       '<div class="need"><b>Что нужно от вас</b>'+esc(s.need)+'</div>'+
+      (s.id==='crm'?'<div class="need"><b>Другие услуги по автоматизации</b>Настройка отдела продаж, интеграция заказов и оплат, ИИ-помощник и аудит процессов. <a href="/avtomatizaciya#offers">Состав и цены</a></div>':'')+
       '<details class="grp wide"><summary>Вопросы и ответы<i>'+s.faq.length+'</i></summary><div class="faq">'+s.faq.map(function(q){return '<details><summary>'+esc(q[0])+'</summary><p>'+esc(q[1])+'</p></details>'}).join('')+'</div></details>'+
       '</div></article>'}).join('');
 
   // таблица
   var rows=[['Первый экран с ценой',[1,0,0,1,1,1]],['Скролл-анимации и интерактив',[0,0,0,1,0,0]],['Интерактивная схема объекта',[0,0,0,1,0,0]],['Своя типографика',[0,0,0,1,0,0]],['Каталог с фильтром',[0,'опция',0,'опция',1,0]],['Форма заявки',[1,1,0,1,1,1]],['Админка',[0,1,0,'опция',1,0]],['Оплата картой и СБП',[0,'опция',0,'опция',1,0]],['Иконка на телефоне и офлайн',[0,0,0,0,0,1]],['Отчёт с правками по важности',[0,0,1,0,0,0]],['Домен и файлы ваши',[1,1,'—',1,1,1]],['Месяц правок после сдачи',[1,1,0,1,1,1]]];
+  rows.forEach(function(r){r[1].splice(1,0,'—')});
+  rows.push(['Передача существующей формы в CRM',[0,1,0,0,0,0,0]]);
   var t='<thead><tr><th></th>'+S.map(function(s){return '<th>'+esc(s.name)+'</th>'}).join('')+'</tr></thead><tbody>';
   rows.forEach(function(r){t+='<tr><td>'+r[0]+'</td>'+r[1].map(function(v){return '<td>'+(v===1?'<span class="y" aria-label="да"></span>':v===0?'<span class="n">—</span>':'<span class="o">'+v+'</span>')+'</td>'}).join('')+'</tr>'});
-  t+='<tr><td>Срок</td>'+S.map(function(s){return '<td><b>'+pl(s.days)+'</b></td>'}).join('')+'</tr><tr><td>Цена</td>'+S.map(function(s){return '<td><b>'+fmt(s.price)+'</b></td>'}).join('')+'</tr></tbody>';
+  t+='<tr><td>Срок</td>'+S.map(function(s){return '<td><b>'+duration(s,s.days)+'</b></td>'}).join('')+'</tr><tr><td>Цена</td>'+S.map(function(s){return '<td><b>'+fmt(s.price)+'</b></td>'}).join('')+'</tr></tbody>';
   document.getElementById('cmp').innerHTML=t;
 
   // калькулятор
@@ -366,7 +380,7 @@ td b{font-variant-numeric:tabular-nums}
   function sum(){var s=S[cur],total=s.price,days=s.days,list=[];
     Object.keys(chosen).forEach(function(k){if(!chosen[k])return;var o=s.opts[k];total+=o[1];list.push(o);if(o[3]&&o[3].days)days=o[3].days});
     document.getElementById('sumN').textContent=s.name;document.getElementById('sumT').textContent=fmt(total);
-    document.getElementById('sumD').textContent=pl(days)+(list.length?' · база '+fmt(s.price)+' + '+list.length+' опц.':' · без опций');
+    document.getElementById('sumD').textContent=duration(s,days)+(list.length?' · база '+fmt(s.price)+' + '+list.length+' опц.':' · без опций');
     document.getElementById('sumL').innerHTML=list.map(function(o){return '<li><span>'+esc(o[0])+'</span><span>+'+fmt(o[1])+'</span></li>'}).join('');
     document.getElementById('sumBtn').textContent='Заказать за '+fmt(total);
     fill(s,list,total,days)}
@@ -375,14 +389,13 @@ td b{font-variant-numeric:tabular-nums}
   document.addEventListener('click',function(e){var a=e.target.closest('[data-pick]');if(!a)return;var i=S.findIndex(function(s){return s.id===a.dataset.pick});if(i>=0)pick(i)});
 
   // форма: услуга и опции подставляются сами
-  var sel=document.getElementById('fSvc'),task=document.getElementById('fTask');
+  var sel=document.getElementById('fSvc'),summary=document.getElementById('fSummary');
   sel.innerHTML=S.map(function(s){return '<option value="'+s.id+'">'+esc(s.name)+' — '+fmt(s.price)+'</option>'}).join('');
-  var touched=false; task.addEventListener('input',function(){touched=true});
   var templateNames={yunistok:'Юнисток',skat:'Скат',sylvant:'Sylvant',vektra:'Vektra',kepler:'Kepler',kestrel:'Kestrel',vendra:'Vendra',brenzoro:'Brenzoro',orvia:'Orvia',serein:'Serein',mora:'Mora'};
   var templateKey=new URLSearchParams(location.search).get('template');
   var templateLine=Object.prototype.hasOwnProperty.call(templateNames,templateKey)?'Ориентир: шаблон «'+templateNames[templateKey]+'».\n':'';
-  function fill(s,list,total,days){sel.value=s.id;if(touched)return;task.value=s.name+(list.length?' + '+list.map(function(o){return o[0].toLowerCase()}).join(', '):'')+' — '+fmt(total)+', '+pl(days)+'.\n'+templateLine}
-  sel.addEventListener('change',function(){var i=S.findIndex(function(s){return s.id===sel.value});touched=false;pick(i)});
+  function fill(s,list,total,days){sel.value=s.id;summary.textContent=s.name+(list.length?' + '+list.map(function(o){return o[0].toLowerCase()}).join(', '):'')+' — '+fmt(total)+', '+duration(s,days)+'.'}
+  sel.addEventListener('change',function(){var i=S.findIndex(function(s){return s.id===sel.value});pick(i)});
   var q=new URLSearchParams(location.search).get('s'); var qi=S.findIndex(function(s){return s.id===q}); pick(qi>=0?qi:0);
 
   var f=document.getElementById('reqForm'),n=document.getElementById('reqNote');
@@ -390,8 +403,8 @@ td b{font-variant-numeric:tabular-nums}
     var ok=true;[].forEach.call(f.querySelectorAll('[required]'),function(x){if(!x.value.trim())ok=false});
     if(!ok){n.textContent='Заполните имя и контакт.';return}
     var d=new FormData(f),b=f.querySelector('button[type=submit]');b.disabled=true;n.textContent='Отправляем…';
-    fetch('https://bot-demo-forka.vercel.app/api/zayavka',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({имя:d.get('имя'),контакт:d.get('контакт'),задача:d.get('задача'),услуга:S[cur].name,mail:d.get('mail')})})
-      .then(function(r){return r.json()}).then(function(r){n.textContent=r&&r.ok?'Получили. Напишем вам сообщением, звонить не будем.':(r&&r.беда)||'Не отправилось. Напишите в телеграм.';if(r&&r.ok){f.reset();touched=false;sum()}})
+    fetch('https://bot-demo-forka.vercel.app/api/zayavka',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({имя:d.get('имя'),контакт:d.get('контакт'),задача:[summary.textContent,templateLine.trim(),d.get('задача').trim()].filter(Boolean).join('\n'),услуга:S[cur].name,mail:d.get('mail')})})
+      .then(function(r){return r.json()}).then(function(r){n.textContent=r&&r.ok?'Получили. Напишем вам сообщением, звонить не будем.':(r&&r.беда)||'Не отправилось. Напишите в телеграм.';if(r&&r.ok){f.reset();sum()}})
       .catch(function(){n.textContent='Нет связи с сервером. Напишите в телеграм.'}).then(function(){b.disabled=false})});
 })();
 </script>

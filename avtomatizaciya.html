@@ -60,7 +60,7 @@ h3{font-size:19px;line-height:1.3}
 .quote{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:18px;padding-top:16px}
 .quote output{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
 .receipt{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}
-.receipt dl{display:grid;grid-template-columns:minmax(80px,.5fr) minmax(0,1fr);gap:6px 12px;margin:12px 0 0;font-size:14px}
+.receipt dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 12px;margin:12px 0 0;font-size:14px}
 .receipt dt{color:var(--mute)}.receipt dd{margin:0;overflow-wrap:anywhere}
 .sec{padding-block:clamp(46px,6vw,82px);border-bottom:1px solid var(--line)}
 .scope{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,5vw,72px);align-items:start}
@@ -104,21 +104,19 @@ h3{font-size:19px;line-height:1.3}
       <a class="btn" href="#offers">Посмотреть услуги</a>
     </div>
     <section class="demo" id="demo" aria-labelledby="demo-title">
-      <h2 id="demo-title">Демо на примере «Ската»</h2>
-      <p>Рассчитайте стоимость кровли и посмотрите, что увидит менеджер. Расценки условные.</p>
+      <h2 id="demo-title">Что увидит менеджер после заявки</h2>
+      <p>Представьте, что клиент оставил заявку на вашем сайте. Нажмите кнопку, чтобы увидеть, как его сообщение попадёт в карточку и кому достанется задача.</p>
       <form id="demo-form">
-        <div class="fields">
-          <label class="field">Площадь, м²<input type="number" name="area" min="10" max="2000" step="1" value="120" required></label>
-          <label class="field">Материал<select name="material"><option value="1500">Металлочерепица</option><option value="1900">Мягкая кровля</option></select></label>
-        </div>
-        <div class="quote"><output aria-label="Стоимость по демо" id="estimate"></output><button class="btn secondary" type="submit">Создать демо-заявку</button></div>
+        <div class="terms"><strong>Заявка с сайта</strong><p>«Здравствуйте, хочу узнать стоимость услуги. Напишите мне в Telegram».</p></div>
+        <div class="quote"><button class="btn" type="submit">Показать карточку в CRM</button></div>
       </form>
       <div class="receipt" id="demo-receipt" hidden>
-        <h3>Карточка заявки</h3>
-        <dl><dt>Источник</dt><dd>Калькулятор «Скат»</dd><dt>Работа</dt><dd id="demo-work"></dd><dt>Расчёт</dt><dd id="demo-price"></dd></dl>
+        <h3>Новая заявка · учебная карточка</h3>
+        <dl><dt>Источник</dt><dd>Форма на сайте</dd><dt>Клиент</dt><dd>Анна · Telegram</dd><dt>Запрос</dt><dd>Узнать стоимость услуги</dd><dt>Ответственный</dt><dd>Менеджер отдела продаж</dd><dt>Задача</dt><dd>Написать клиенту и уточнить детали</dd></dl>
       </div>
-      <p id="demo-status" role="status">Карточка создаётся в вашем браузере.</p>
-      <noscript><p>Для работы калькулятора включите JavaScript.</p></noscript>
+      <p>Демо работает в браузере и показывает пример. Данные в CRM не отправляются.</p>
+      <p id="demo-status" role="status"></p>
+      <noscript><p>Для интерактивного примера включите JavaScript.</p></noscript>
     </section>
   </div></section>
   <section class="sec" id="offers"><div class="wrap scope">
@@ -145,9 +143,9 @@ h3{font-size:19px;line-height:1.3}
     </div>
   </div></section>
   <section class="sec" id="examples"><div class="wrap scope">
-    <div><h2>Посмотрите, как это работает</h2><p>Схемы показывают, какие данные передаются и что проверяется перед сдачей. «Скат» содержит интерактивное учебное демо, остальные сценарии показывают возможный состав заказа.</p></div>
+    <div><h2>Посмотрите, как это работает</h2><p>Схемы показывают, какие данные передаются и что проверяется перед сдачей.</p></div>
     <div>
-      <article class="example"><h3>Кровля «Скат»</h3><p>Укажите площадь и материал в калькуляторе выше. Созданная карточка покажет менеджеру источник, работу и расчёт. Для заказчика подключим такую карточку к его CRM.</p><div class="flow" aria-label="Путь заявки"><span>Расчёт</span><b>→</b><span>Заявка</span><b>→</b><span>CRM</span><b>→</b><span>Менеджер</span></div><p><a href="/demo/skat/">Открыть шаблон «Скат»</a></p></article>
+      <article class="example"><h3>Заявка с калькулятора</h3><p>Если на сайте есть расчёт стоимости, менеджер получит его вместе с контактом клиента. Например, в шаблоне кровельной компании «Скат» покупатель выбирает материал и площадь. При внедрении эти параметры можно передать в CRM.</p><div class="flow" aria-label="Путь заявки"><span>Расчёт</span><b>→</b><span>Заявка</span><b>→</b><span>CRM</span><b>→</b><span>Менеджер</span></div><p><a href="/demo/skat/">Посмотреть калькулятор «Ската»</a></p></article>
       <article class="example"><h3>Отдел продаж</h3><p>Заявка закрепляется за сотрудником. После разговора он назначает замер. Если срок наступил, а задача не выполнена, руководитель видит просрочку.</p><div class="flow" aria-label="Путь сделки"><span>Обращение</span><b>→</b><span>Ответственный</span><b>→</b><span>Замер</span><b>→</b><span>Контроль срока</span></div></article>
       <article class="example"><h3>Интернет-магазин</h3><p>Оплата создаёт одно задание на сборку. Повтор уведомления не удваивает заказ. Отмена и возврат проходят по заранее согласованным правилам.</p><div class="flow" aria-label="Путь заказа"><span>Заказ</span><b>→</b><span>Оплата</span><b>→</b><span>Сборка</span><b>→</b><span>Статус</span></div></article>
       <article class="example"><h3>Помощник менеджера</h3><p>Помощник ищет нужный пункт в инструкции и предлагает черновик ответа. Если сведений нет или они противоречат друг другу, вопрос остаётся сотруднику.</p><div class="flow" aria-label="Путь вопроса"><span>Вопрос</span><b>→</b><span>Поиск в документах</span><b>→</b><span>Проверка человеком</span></div></article>
@@ -179,28 +177,14 @@ h3{font-size:19px;line-height:1.3}
 <script src="/assets/site.js?v=0cd61090" defer></script>
 <script>
 const demo = document.getElementById('demo-form');
-const area = demo.elements.area;
-const material = demo.elements.material;
-const money = new Intl.NumberFormat('ru-RU', {style:'currency', currency:'RUB', maximumFractionDigits:0});
-const estimate = document.getElementById('estimate');
 const receipt = document.getElementById('demo-receipt');
 const demoStatus = document.getElementById('demo-status');
 
-function updateEstimate() {
-  estimate.value = area.validity.valid ? money.format(area.valueAsNumber * Number(material.value)) : 'Введите 10–2000 м²';
-  receipt.hidden = true;
-  demoStatus.textContent = 'Карточка создаётся в вашем браузере.';
-}
-
-demo.addEventListener('input', updateEstimate);
 demo.addEventListener('submit', event => {
   event.preventDefault();
-  document.getElementById('demo-work').textContent = material.selectedOptions[0].textContent + ', ' + area.valueAsNumber + ' м²';
-  document.getElementById('demo-price').textContent = estimate.value;
   receipt.hidden = false;
-  demoStatus.textContent = 'Демо-заявка создана в браузере.';
+  demoStatus.textContent = 'Пример карточки открыт. В ней видны источник заявки и задача для менеджера.';
 });
-updateEstimate();
 
 const requestForm = document.getElementById('request-form');
 const requestStatus = document.getElementById('request-status');
