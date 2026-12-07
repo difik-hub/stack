@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Заказы Stack</title>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/assets/stack-orders-v1.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous"></script>
+  <script defer src="/assets/stack-orders-v2.js"></script>
+</head>
+<body>
+<header><div class="wrap bar"><a href="/" class="brand">Stack</a><button id="logout" class="secondary" hidden>Выйти</button></div></header>
+<main class="wrap">
+  <div class="bar heading"><h1>Заказы</h1><button id="add" hidden>Новый заказ</button></div>
+  <p id="notice" role="status">Подключаем панель…</p>
+  <noscript>Для работы панели нужен JavaScript.</noscript>
+  <form id="login" class="panel auth" hidden>
+    <h2>Вход для команды</h2>
+    <label>Почта<input type="email" name="email" autocomplete="username" required></label>
+    <label>Пароль<input type="password" name="password" autocomplete="current-password" required></label>
+    <button>Войти</button>
+  </form>
+  <form id="verify" class="panel auth" hidden>
+    <h2>Подтвердите вход</h2>
+    <div id="setup" hidden>
+      <p>Отсканируйте QR-код приложением-аутентификатором.</p>
+      <img id="qr" width="180" height="180" alt="QR-код подключения аутентификатора">
+      <details><summary>Ввести ключ вручную</summary><code id="totp-secret"></code></details>
+    </div>
+    <label>Код из приложения<input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required></label>
+    <button>Подтвердить</button>
+  </form>
+  <section id="board" hidden aria-label="Список заказов">
+    <div class="filters">
+      <label>Поиск<input id="search" type="search" placeholder="Заказ или клиент"></label>
+      <label>Статус<select id="filter-status"><option value="">Все статусы</option><option value="in_progress" selected>В работе</option><option value="done">Выполнен</option><option value="declined">Отказались</option></select></label>
+      <label>Ответственный<select id="filter-owner"><option value="">Все сотрудники</option></select></label>
+      <button id="reload" class="secondary">Обновить</button>
+    </div>
+    <p id="count" class="muted"></p>
+    <ul id="orders"></ul>
+  </section>
+</main>
+<dialog id="editor" aria-labelledby="editor-title">
+  <form id="order-form">
+    <div class="bar"><h2 id="editor-title">Новый заказ</h2><button type="button" id="close" class="secondary">Закрыть</button></div>
+    <div class="fields">
+      <label>Заказ<input name="title" maxlength="160" required></label>
+      <label>Клиент<input name="client" maxlength="160" required></label>
+      <label class="wide">Контакт или ссылка на переписку<input name="contact" maxlength="400"></label>
+      <label class="wide">Договорённости и описание<textarea name="description" rows="4" maxlength="5000"></textarea></label>
+      <label class="wide">Следующий шаг<input name="next_step" maxlength="600"></label>
+      <label>Статус<select name="status"><option value="in_progress">В работе</option><option value="done">Выполнен</option><option value="declined">Отказались</option></select></label>
+      <label>Ответственный<select name="assignee"><option value="">Не назначен</option></select></label>
+      <label>Срок<input type="date" name="due_date"></label>
+      <label>Сумма, ₽<input type="number" name="amount" min="0" max="9999999999.99" step=".01"></label>
+      <label class="wide" id="reason" hidden>Причина отказа<input name="decline_reason" maxlength="600"></label>
+    </div>
+    <div class="actions"><button>Сохранить заказ</button><p id="save-status" role="status"></p></div>
+    <details id="history" hidden><summary>История изменений</summary><ol id="history-items"></ol></details>
+  </form>
+</dialog>
+</body>
+</html>
