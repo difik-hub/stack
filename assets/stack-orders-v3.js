@@ -300,6 +300,10 @@ submit(form, async () => {
 }, byId('save-status'), 'Заказ не сохранился. Проверьте подключение и повторите.');
 
 async function start() {
+  if (location.hostname === 'stackcomp.ru' || location.hostname === 'www.stackcomp.ru') {
+    location.replace('https://site-forka.vercel.app/admin');
+    return;
+  }
   try {
     const response = await fetch('/api/stack-orders-config', { cache: 'no-store' });
     if (!response.ok || !window.supabase) throw new Error('Unavailable');
