@@ -44,26 +44,16 @@ canvas.gridfx{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointe
 .eyebrow{font:500 12px/1 var(--f);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:18px}
 h1{margin:0;font-size:clamp(34px,4.4vw,52px);line-height:1.06;font-weight:700;letter-spacing:-.02em;text-wrap:balance}
 .sub{margin:18px auto 0;color:var(--mute);font-size:17px;max-width:48ch}
-.sub b{color:var(--ink);font-weight:600}
-
-/* Стена: три колонки едут вверх с разной скоростью, края растворяются маской. Стоп под курсором. */
-.wall{display:flex;justify-content:center;gap:22px;max-height:720px;overflow:hidden;padding:12px 0;
-  mask-image:linear-gradient(180deg,transparent,#000 22%,#000 78%,transparent);-webkit-mask-image:linear-gradient(180deg,transparent,#000 22%,#000 78%,transparent)}
-.col{width:340px;flex:none}
-.col .run{display:flex;flex-direction:column;gap:22px;padding-bottom:22px;animation:up var(--dur,16s) linear infinite}
-@keyframes up{to{transform:translateY(-50%)}}
+.wall:not([hidden]){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px;padding:12px 0;align-items:start}
 .rv{background:var(--b1);border-radius:22px;padding:28px;box-shadow:rgba(255,255,255,.04) 0 0 0 1px inset,rgba(0,0,0,.5) 0 20px 40px -24px}
-.rv p{margin:0;font-size:15.5px;line-height:1.6;color:var(--fg2)}
+.rv p{margin:0;font-size:15.5px;line-height:1.6;color:var(--fg2);overflow-wrap:anywhere}
 .rv .who{display:flex;align-items:center;gap:12px;margin-top:20px}
 .rv .av{width:40px;height:40px;border-radius:50%;background:rgba(244,242,237,.08);display:grid;place-items:center;font:700 13px/1 var(--f);color:var(--mute);flex:none}
 .rv .who b{display:block;font-size:14.5px;font-weight:600}
 .rv .who i{display:block;font-style:normal;font-size:13px;color:var(--dim)}
-.rv .tag{margin-left:auto;font:600 11px/1 var(--f);letter-spacing:.1em;text-transform:uppercase;color:var(--accent);background:rgba(255,90,31,.12);padding:6px 9px;border-radius:999px}
+.rv .who span:last-child{min-width:0;overflow-wrap:anywhere}
 .stars{display:flex;gap:3px;margin-bottom:12px}
 .stars i{width:14px;height:14px;background:var(--accent);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
-@media (max-width:1100px){.col:nth-child(3){display:none}}
-@media (max-width:720px){.col:nth-child(2){display:none}.col{width:min(100%,360px)}.wall{max-height:560px}}
-@media (prefers-reduced-motion:reduce){.col .run{animation:none}.wall{max-height:none;mask-image:none;-webkit-mask-image:none}}
 
 /* форма */
 .formwrap{padding:56px 0 96px}
@@ -138,16 +128,12 @@ h1{margin:0;font-size:clamp(34px,4.4vw,52px);line-height:1.06;font-weight:700;le
 
 <section class="head wrap">
   <div class="eyebrow">Stack / отзывы</div>
-  <h1>Что говорят те, с кем мы работали</h1>
-  <p class="sub">Каждый отзыв приходит через форму ниже и появляется здесь после проверки. <b>Сейчас на стене примеры</b> — чтобы было видно, как она заживёт с первого настоящего.</p>
+  <h1>Отзывы клиентов Stack</h1>
+  <p class="sub" id="reviewsStatus" role="status">Отзывы публикуются после проверки.</p>
 </section>
 </div>
 
-<section class="wall wrap" aria-label="Отзывы">
-  <div class="col" style="--dur:17s"><div class="run" id="c1"></div></div>
-  <div class="col" style="--dur:22s"><div class="run" id="c2"></div></div>
-  <div class="col" style="--dur:19s"><div class="run" id="c3"></div></div>
-</section>
+<section class="wall wrap" id="reviewsList" aria-label="Опубликованные отзывы" hidden></section>
 
 <section class="formwrap wrap">
   <form class="surface" id="revForm" novalidate>
@@ -175,28 +161,50 @@ h1{margin:0;font-size:clamp(34px,4.4vw,52px);line-height:1.06;font-weight:700;le
 
 <script>
 (function(){
-  // Примеры — только чтобы показать механику. Реальные приходят с сервера и заменяют этот массив целиком.
-  var samples=[
-    ['Заказывали лендинг под новую линейку. Макет показали до оплаты, поправили два раза — и в среду уже был на нашем домене.','клиент · лендинг'],
-    ['Бот отвечает ночью и записывает сам. Раньше половину заявок теряли, пока спали.','клиент · телеграм-бот'],
-    ['Цену назвали до начала и не двигали, хотя мы добавили страницу по ходу. Непривычно.','клиент · доработка'],
-    ['Просили сайт, который открывается с телефона за секунду. Открывается.','клиент · лендинг'],
-    ['Аудит за два дня: список из 11 правок по важности, без воды. Половину сделали сами по нему.','клиент · аудит'],
-    ['Магазин с оплатой и админкой за две недели. Товары теперь добавляем сами.','клиент · магазин'],
-    ['Форму сделали в один шаг — заявки стали приходить в телеграм сразу, без «перезвоните».','клиент · лендинг'],
-    ['Домен и хостинг оформили на нас. Впервые сайт реально наш, а не «у студии».','клиент · лендинг'],
-    ['Отвечает сам, текстом, в течение часа. Это дороже любого портфолио.','клиент · бот']
-  ];
-  function card(s){return '<article class="rv"><div class="stars"><i></i><i></i><i></i><i></i><i></i></div><p>'+s[0]+'</p><div class="who"><span class="av">?</span><span><b>Имя появится с первым отзывом</b><i>'+s[1]+'</i></span><span class="tag">Пример</span></div></article>'}
-  [[0,3],[3,6],[6,9]].forEach(function(r,i){var h=samples.slice(r[0],r[1]).map(card).join('');document.getElementById('c'+(i+1)).innerHTML=h+h});
+  var API='https://bot-demo-forka.vercel.app/api/otzyvy';
+  var reviewsStatus=document.getElementById('reviewsStatus');
+  var reviewsList=document.getElementById('reviewsList');
 
-  // настоящие отзывы: пришли — примеры и пометка про них убираются
-  fetch(API).then(function(r){return r.json()}).then(function(list){if(!Array.isArray(list)||!list.length)return;function esc(t){var d=document.createElement('div');d.textContent=t==null?'':t;return d.innerHTML}function real(o){var k=Math.max(1,Math.min(5,+o.оценка||5)),st='';for(var i=0;i<5;i++)st+='<i'+(i<k?'':' style="opacity:.25"')+'></i>';return '<article class="rv"><div class="stars">'+st+'</div><p>'+esc(o.текст)+'</p><div class="who"><span class="av">'+esc((o.имя||'?').charAt(0).toUpperCase())+'</span><span><b>'+esc(o.имя||'Заказчик')+'</b><i>'+esc(o.компания||'клиент')+'</i></span></div></article>'}var cols=[[],[],[]];list.forEach(function(o,i){cols[i%3].push(real(o))});cols.forEach(function(c,i){var el=document.getElementById('c'+(i+1));var h=c.join('')||cols[0].join('');el.innerHTML=h+h});var sub=document.querySelector('.head .sub');if(sub)sub.innerHTML='Каждый отзыв приходит через форму ниже и появляется здесь после проверки.'}).catch(function(){});
+  function esc(text){
+    var node=document.createElement('div');
+    node.textContent=text;
+    return node.innerHTML;
+  }
+
+  function reviewCard(review){
+    var name=String(review.имя||'Заказчик');
+    var rating=Number(review.оценка);
+    var stars='';
+    if(Number.isInteger(rating)&&rating>=1&&rating<=5){
+      for(var i=0;i<5;i++)stars+='<i aria-hidden="true"'+(i<rating?'':' style="opacity:.25"')+'></i>';
+      stars='<div class="stars" role="img" aria-label="Оценка '+rating+' из 5">'+stars+'</div>';
+    }
+    return '<article class="rv">'+stars+'<p>'+esc(review.текст)+'</p>'+
+      '<div class="who"><span class="av" aria-hidden="true">'+esc(name.charAt(0).toUpperCase())+'</span><span><b>'+esc(name)+'</b>'+
+      (review.компания?'<i>'+esc(review.компания)+'</i>':'')+'</span></div></article>';
+  }
+
+  fetch(API).then(function(response){
+    if(!response.ok)throw new Error('Не удалось загрузить отзывы');
+    return response.json();
+  }).then(function(reviews){
+    if(!Array.isArray(reviews))throw new Error('Неожиданный формат отзывов');
+    var cards=reviews.filter(function(review){
+      return review&&typeof review.текст==='string'&&review.текст.trim();
+    }).map(reviewCard);
+    if(!cards.length){
+      reviewsStatus.textContent='Пока нет опубликованных отзывов. Если мы работали вместе, расскажите о своём опыте ниже.';
+      return;
+    }
+    reviewsList.innerHTML=cards.join('');
+    reviewsList.hidden=false;
+  }).catch(function(){
+    reviewsStatus.textContent='Отзывы сейчас не загрузились. Попробуйте обновить страницу.';
+  });
   // оценка
   var rate=document.getElementById('rate'),val=5;
   for(var i=1;i<=5;i++){var b=document.createElement('button');b.type='button';b.role='radio';b.textContent=i;b.setAttribute('aria-checked',i===val);b.addEventListener('click',function(e){val=+e.target.textContent;[].forEach.call(rate.children,function(x){x.setAttribute('aria-checked',+x.textContent===val)})});rate.appendChild(b)}
   var f=document.getElementById('revForm'),n=document.getElementById('revNote');
-  var API='https://bot-demo-forka.vercel.app/api/otzyvy';  // тот же сервер, что у старого сайта
   // пришли с главной с текстом — подставляем, просим поставить оценку
   try{var pre=JSON.parse(sessionStorage.getItem('stack.review')||'null');if(pre){f.elements['имя'].value=pre.имя||'';f.elements['компания'].value=pre.компания||'';f.elements['текст'].value=pre.текст||'';
     n.textContent='Проверьте текст, поставьте оценку и отправьте.';sessionStorage.removeItem('stack.review');setTimeout(function(){f.scrollIntoView({behavior:'smooth',block:'center'})},300)}}catch(x){}

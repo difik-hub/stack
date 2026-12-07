@@ -458,6 +458,7 @@ canvas.gridfx{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointe
       <img class="face" src="/assets/img/28b130e048.webp" alt="Основатель Stack у стены шоурума" width="1200" height="1607">
       <img class="face" src="/assets/img/fbd90e4fc4.webp" alt="Основатель Stack на крыше вечером" width="1200" height="1607">
       <img class="face" src="/assets/img/e680168098.jpg" alt="Никита Ковалёв у окна в офисе" width="746" height="1000">
+      <img class="face" src="/assets/img/cae03ca23a.webp" alt="Основатель Stack за рабочим столом" width="1200" height="1607">
     </div>
   </div>
 </section>
@@ -510,8 +511,10 @@ canvas.gridfx{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointe
       <a class="card rv" href="/uslugi?s=premium#premium"><span class="cn">Премиальный сайт</span><span class="cd">Дизайн под ваш бренд, интерактивные блоки и живые примеры в работах</span><span class="cp">130&nbsp;000&nbsp;₽ <s>160&nbsp;000</s></span><span class="ct">16 дней</span><span class="cb">Подробнее и опции</span></a>
       <a class="card rv" href="/uslugi?s=shop#shop"><span class="cn">Интернет-магазин</span><span class="cd">Каталог с фильтром, корзина, оплата картой и СБП, своя админка</span><span class="cp">85&nbsp;000&nbsp;₽ <s>120&nbsp;000</s></span><span class="ct">14 дней</span><span class="cb">Подробнее и опции</span></a>
       <a class="card rv" href="/uslugi?s=pwa#pwa"><span class="cn">Мобильное приложение</span><span class="cd">Иконка на экране, работает без интернета, ставится по ссылке — без App Store и Google Play</span><span class="cp">40&nbsp;000&nbsp;₽ <s>55&nbsp;000</s></span><span class="ct">10 дней</span><span class="cb">Подробнее и опции</span></a>
+      <a class="card rv" href="/avtomatizaciya#offers"><span class="cn">CRM и автоматизация</span><span class="cd">Заявки с сайта, работа менеджеров, связь систем и ИИ-помощники</span><span class="cp">от 29&nbsp;000&nbsp;₽</span><span class="ct">от 5 рабочих дней</span><span class="cb">Услуги и примеры</span></a>
     </div>
     <a class="btn ghost" href="/uslugi">Цены и что входит</a>
+    <p class="fact-line">Уже есть сайт? <a href="/avtomatizaciya">Доработаем его и подключим заявки к CRM</a>.</p>
   </div>
 </section>
 
@@ -597,7 +600,8 @@ canvas.gridfx{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointe
     {name:'Аудит', h:'Разберу, почему с сайта <em>нет заявок</em>', lead:'Прохожу как клиент — с телефона и с компьютера. <b>Отдаю список правок по важности</b>, а не «всё переделать».', caps:['<span class="cap hot">3&nbsp;000&nbsp;₽ <s>5&nbsp;000</s></span>','<span class="cap">2 дня</span>','<span class="cap">отчёт с правками</span>'], chip:'Цена действует '+until(5)},
     {name:'Магазин', h:'Интернет-магазин с оплатой за <em>85&nbsp;000&nbsp;₽</em>', lead:'Каталог с фильтром, корзина, оплата картой и СБП. <b>Админка, где вы сами меняете товары</b> и цены.', caps:['<span class="cap hot">85&nbsp;000&nbsp;₽ <s>120&nbsp;000</s></span>','<span class="cap">14 дней</span>','<span class="cap">своя админка</span>'], chip:monthEnd},
     {name:'Приложение', h:'Мобильное приложение за <em>40&nbsp;000&nbsp;₽</em>', lead:'Иконка на экране, работает без интернета, ставится по ссылке. <b>Без App Store и Google Play</b> — и без их комиссий.', caps:['<span class="cap hot">40&nbsp;000&nbsp;₽ <s>55&nbsp;000</s></span>','<span class="cap">10 дней</span>','<span class="cap">без сторов</span>'], chip:'Цена действует '+until(6)},
-    {name:'Премиальный сайт', h:'Премиальный сайт за <em>130&nbsp;000&nbsp;₽</em>', lead:'Дизайн под ваш бренд, интерактивные блоки и адаптация для телефона. <b>Посмотрите живой пример Kestrel</b> в разделе работ.', caps:['<span class="cap hot">130&nbsp;000&nbsp;₽ <s>160&nbsp;000</s></span>','<span class="cap">16 дней</span>','<span class="cap">дизайн под бренд</span>'], chip:'Срок при готовых материалах'}
+    {name:'Премиальный сайт', h:'Премиальный сайт за <em>130&nbsp;000&nbsp;₽</em>', lead:'Дизайн под ваш бренд, интерактивные блоки и адаптация для телефона. <b>Посмотрите живой пример Kestrel</b> в разделе работ.', caps:['<span class="cap hot">130&nbsp;000&nbsp;₽ <s>160&nbsp;000</s></span>','<span class="cap">16 дней</span>','<span class="cap">дизайн под бренд</span>'], chip:'Срок при готовых материалах'},
+    {name:'CRM', h:'Заявки с сайта <em>сразу в CRM</em>', lead:'Передадим контакт, источник и результат расчёта менеджеру. <b>Проверим доставку и повторы</b>. Посмотрите пример на странице автоматизации.', caps:['<span class="cap hot">29&nbsp;000&nbsp;₽</span>','<span class="cap">5–7 рабочих дней</span>','<span class="cap">одна форма и одна CRM</span>'], chip:'Срок после согласования и получения доступов'}
   ];
   var faces=[].slice.call(document.querySelectorAll('.face')), copy=document.getElementById('copy'),
       h1=document.getElementById('h1'), lead=document.getElementById('lead'), caps=document.getElementById('caps'),
@@ -620,6 +624,12 @@ canvas.gridfx{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointe
   function render(i){
     h1.innerHTML=S[i].h; lead.innerHTML=S[i].lead; caps.innerHTML=S[i].caps.join('');
     chip.textContent=S[i].chip;
+    var automation=S[i].name==='CRM', action=hero.querySelector('.cta .btn'), detail=hero.querySelector('.cta .more');
+    action.href=automation?'/avtomatizaciya#order':'#contact';
+    action.textContent=automation?'Обсудить CRM':'Заказать';
+    detail.href=automation?'/avtomatizaciya#demo':'/raboty';
+    detail.textContent=automation?'Посмотреть демо →':'Смотреть работы →';
+    hero.querySelector('.promise').textContent=automation?'Проверяем доставку каждой заявки':'Сначала макет, потом деньги';
     faces.forEach(function(f,k){f.classList.toggle('on',k===i)});
     [].forEach.call(dots.children,function(b,k){b.setAttribute('aria-current',k===i?'true':'false')});
   }
