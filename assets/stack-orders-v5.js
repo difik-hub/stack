@@ -2,6 +2,7 @@
 
 const byId = id => document.getElementById(id);
 const login = byId('login');
+const passwordSetup = byId('password-setup');
 const verify = byId('verify');
 const board = byId('board');
 const editor = byId('editor');
@@ -13,6 +14,7 @@ const dates = new Intl.DateTimeFormat('ru-RU', { dateStyle: 'medium' });
 const historyDates = new Intl.DateTimeFormat('ru-RU', { dateStyle: 'short', timeStyle: 'short' });
 let db, userId, factorId, editing;
 let members = [], orders = [];
+let invitation = ['invite', 'recovery'].includes(new URLSearchParams(location.hash.slice(1)).get('type'));
 
 function data(result) {
   if (result.error) throw result.error;
@@ -20,7 +22,8 @@ function data(result) {
 }
 
 function screen(active) {
-  for (const section of [login, verify, board]) section.hidden = section !== active;
+  for (const section of [login, passwordSetup, verify, board]) section.hidden = section !== active;
+  if (active !== passwordSetup) passwordSetup.reset();
   byId('add').hidden = active !== board;
   byId('logout').hidden = !userId;
   if (active !== verify) {
@@ -51,6 +54,7 @@ async function openSession() {
     notice.textContent = 'У этого аккаунта нет доступа к заказам Stack.';
     return;
   }
+  if (invitation) return screen(passwordSetup);
   const access = data(await db.auth.mfa.getAuthenticatorAssuranceLevel());
   if (access.currentLevel === 'aal2') {
     await loadBoard();
@@ -99,6 +103,13 @@ submit(login, async () => {
   await openSession();
 }, notice, 'Не удалось проверить доступ. Попробуйте ещё раз.');
 
+submit(passwordSetup, async () => {
+  data(await db.auth.updateUser({ password: passwordSetup.elements.new_password.value }));
+  invitation = false;
+  passwordSetup.reset();
+  await openSession();
+}, notice, 'Пароль не сохранён. Проверьте, что ссылка ещё действует.');
+
 submit(verify, async () => {
   data(await db.auth.mfa.challengeAndVerify({ factorId, code: verify.elements.code.value }));
   await openSession();
@@ -111,6 +122,7 @@ byId('logout').addEventListener('click', async () => {
   try {
     data(await db.auth.signOut({ scope: 'local' }));
     userId = null;
+    invitation = false;
     login.reset();
     screen(login);
     notice.textContent = '';
@@ -305,11 +317,12 @@ async function start() {
     if (!response.ok || !window.supabase) throw new Error('Unavailable');
     const config = await response.json();
     db = window.supabase.createClient(config.url, config.key, {
-      auth: { storage: sessionStorage, storageKey: 'stack-orders-session', detectSessionInUrl: false }
+      auth: { storage: sessionStorage, storageKey: 'stack-orders-session', detectSessionInUrl: invitation }
     });
     db.auth.onAuthStateChange(event => {
       if (event !== 'SIGNED_OUT') return;
       userId = null;
+      invitation = false;
       login.reset();
       screen(login);
       notice.textContent = 'Войдите в панель.';

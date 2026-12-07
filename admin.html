@@ -9,7 +9,7 @@
   <link rel="icon" href="/favicon.svg">
   <link rel="stylesheet" href="/assets/stack-orders-v1.css">
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous"></script>
-  <script defer src="/assets/stack-orders-v4.js"></script>
+  <script defer src="/assets/stack-orders-v5.js"></script>
   <link rel="canonical" href="https://stackcomp.ru/admin">
 </head>
 <body>
@@ -23,6 +23,11 @@
     <label>Почта<input type="email" name="email" autocomplete="username" required></label>
     <label>Пароль<input type="password" name="password" autocomplete="current-password" required></label>
     <button>Войти</button>
+  </form>
+  <form id="password-setup" class="panel auth" hidden>
+    <h2>Установите пароль</h2>
+    <label>Новый пароль<input type="password" name="new_password" autocomplete="new-password" minlength="14" required></label>
+    <button>Сохранить пароль</button>
   </form>
   <form id="verify" class="panel auth" hidden>
     <h2>Подтвердите вход</h2>
