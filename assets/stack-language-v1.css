@@ -1,0 +1,28 @@
+.stack-language {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  min-width: 42px;
+  min-height: 42px;
+  padding: 0 10px;
+  border: 1px solid #ffffff35;
+  border-radius: 10px;
+  background: #222630;
+  color: #f4f2ed;
+  font: 650 12px/1 system-ui, sans-serif;
+  letter-spacing: .04em;
+  text-decoration: none;
+}
+.stack-language:not(.stack-language-inline) {
+  position: fixed;
+  z-index: 70;
+  right: max(12px, env(safe-area-inset-right));
+  bottom: max(86px, calc(76px + env(safe-area-inset-bottom)));
+}
+.stack-language:hover { background: #363b47; color: #fff; }
+.stack-language:active { background: #13161d; }
+.stack-language:focus-visible { outline: 2px solid #ff956e; outline-offset: 3px; }
+@media (max-width: 520px) {
+  .stack-language { min-width: 40px; min-height: 44px; padding-inline: 8px; }
+}

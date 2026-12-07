@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sylvant - plot, mortgage and turnkey house construction</title>
+<style>
+  /* Копия структуры «Участок, ипотека и сопровождение» (jr_solutions, работа 06).
+     Сохранено намеренно: фото леса и дома на всю ширину экрана, поверх него
+     плавающая тёмная стеклянная шапка-пилюля с круглым логотипом слева, меню,
+     иконки мессенджеров и тёплая кнопка справа; заголовок и подзаголовок по
+     центру кадра, полупрозрачная кнопка «Подробнее»; ниже — блок цифр о
+     компании и карточки услуг. Заменено: имя, регион, цвета, фото, тексты. */
+
+  :root {
+    --sand: #C9A227; --sand-2: #E4C15A; --ink: #171A17; --ink-2: #5F6660;
+    --line: #E4E2DC; --page: #F3F2EE; --card: #FFF;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font: 16px/1.55 "PT Sans", "Segoe UI", sans-serif; color: var(--ink); background: var(--card);
+         font-variant-numeric: lining-nums; }
+  h1, h2, h3, .logo, .btn, .num { font-family: Montserrat, "Segoe UI", sans-serif; }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 30px; }
+
+  /* Герой: фото на весь экран, шапка плавает поверх */
+  .hero { position: relative; min-height: 720px; display: flex; flex-direction: column; }
+  .hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14,17,14,.5) 0, rgba(14,17,14,.18) 38%, rgba(14,17,14,.48) 100%); }
+  .hero > .wrap, .hero .mid { position: relative; z-index: 2; }
+
+  .bar { margin-top: 22px; display: flex; align-items: center; gap: 34px;
+         background: rgba(30,36,29,.44); backdrop-filter: blur(14px); border-radius: 22px; padding: 12px 14px 12px 16px; }
+  .logo { width: 78px; height: 78px; border-radius: 50%; background: #FBF8F0; border: 2px solid var(--sand);
+          display: grid; place-items: center; font-size: 19px; font-weight: 800; letter-spacing: -.02em; color: #2C3128; flex: none; }
+  .bar nav { display: flex; gap: 30px; font-size: 15.5px; color: #fff; }
+  .msg { margin-left: auto; display: flex; gap: 9px; }
+  .msg i { width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,.15); display: grid; place-items: center; color: #fff; font-size: 15px; font-style: normal; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; height: 46px; padding: 0 26px; border-radius: 999px;
+         font-weight: 600; font-size: 14.5px; background: linear-gradient(90deg, var(--sand), var(--sand-2)); color: #221F14; }
+
+  .mid { margin: auto 0; text-align: center; color: #fff; padding: 90px 30px; }
+  .mid h1 { font-size: 58px; font-weight: 500; line-height: 1.1; letter-spacing: -.01em; max-width: 800px; margin: 0 auto 22px; }
+  .mid p { font-size: 18px; line-height: 1.5; max-width: 620px; margin: 0 auto 34px; opacity: .95; }
+  .ghost { display: inline-flex; align-items: center; height: 50px; padding: 0 34px; border-radius: 999px;
+           background: rgba(255,255,255,.18); backdrop-filter: blur(6px); color: #fff; font-size: 15px; font-family: Montserrat, sans-serif; }
+
+  section { padding: 88px 0; }
+  h2 { font-size: 40px; font-weight: 500; letter-spacing: -.01em; line-height: 1.16; }
+
+  /* Цифры о компании + фасад */
+  .about { display: grid; grid-template-columns: 1fr 420px; gap: 70px; align-items: center; }
+  .about p.lead { font-size: 17px; color: var(--ink-2); margin: 20px 0 34px; max-width: 520px; }
+  .nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+  .num { font-size: 40px; font-weight: 600; color: var(--sand); letter-spacing: -.02em; font-variant-numeric: lining-nums; }
+  .nums span { display: block; font-size: 14.5px; color: var(--ink-2); margin-top: 6px; }
+  .about img { border-radius: 20px; width: 100%; height: 470px; object-fit: cover; }
+
+  /* Услуги */
+  .serv { background: var(--page); }
+  .serv .head { display: flex; justify-content: space-between; align-items: flex-end; gap: 30px; margin-bottom: 44px; }
+  .serv .head p { color: var(--ink-2); max-width: 400px; font-size: 16px; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .c { background: #fff; border-radius: 18px; padding: 30px 28px 28px; }
+  .c b { display: block; font-family: Montserrat, sans-serif; font-size: 13px; color: var(--sand); letter-spacing: .08em; margin-bottom: 16px; }
+  .c h3 { font-size: 20px; font-weight: 600; margin-bottom: 10px; }
+  .c p { font-size: 15px; color: var(--ink-2); }
+
+  /* Заявка с фото телефона */
+  .cta { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+  .cta img { border-radius: 20px; width: 100%; height: 400px; object-fit: cover; }
+  .cta h2 { margin-bottom: 18px; }
+  .cta p { color: var(--ink-2); margin-bottom: 28px; max-width: 440px; }
+  .form { display: flex; gap: 12px; flex-wrap: wrap; }
+  .form input { height: 54px; border: 1px solid var(--line); border-radius: 12px; padding: 0 18px; font: inherit; min-width: 230px; flex: 1; }
+  .form .btn { height: 54px; }
+
+  footer { background: #1B1F1A; color: #B9BEB6; padding: 34px 0; font-size: 14.5px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+
+
+  /* Каталог проектов и сданные дома */
+  /* заголовок блока вне секции услуг: подзаголовку нужен свой отступ */
+  .head { margin-bottom: 44px; }
+  .head p { color: var(--ink-2); font-size: 16px; margin-top: 12px; max-width: 620px; }
+  .proj { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .pj { border: 1px solid var(--line); border-radius: 18px; padding: 28px 26px; }
+  .pj h3 { font-size: 22px; font-weight: 600; margin-bottom: 4px; }
+  .pj .area { font-family: Montserrat, sans-serif; font-size: 14px; color: var(--sand); margin-bottom: 18px; }
+  .pj ul { list-style: none; font-size: 15px; color: var(--ink-2); margin-bottom: 20px; }
+  .pj li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid var(--line); }
+  .pj li:first-child { border-top: 0; }
+  .pj li b { color: var(--ink); font-weight: 600; }
+  .pj .from { font-family: Montserrat, sans-serif; font-size: 24px; font-weight: 600; font-variant-numeric: lining-nums; }
+  .pj .from span { font-size: 14px; color: var(--ink-2); font-weight: 400; display: block; margin-bottom: 2px; }
+
+  .built { background: var(--page); }
+  .blt { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .bl { background: #fff; border-radius: 16px; padding: 24px 22px; }
+  .bl time { font-size: 13px; color: var(--ink-2); }
+  .bl h3 { font-size: 18px; font-weight: 600; margin: 8px 0 12px; line-height: 1.3; }
+  .bl p { font-size: 14.5px; color: var(--ink-2); }
+
+  @media (max-width: 900px) {
+    .wrap { padding: 0 16px; }
+    .hero { min-height: 0; }
+    .bar { gap: 12px; padding: 10px; margin-top: 14px; }
+    .bar nav, .msg { display: none; }
+    .logo { width: 58px; height: 58px; font-size: 11.5px; letter-spacing: 0; }
+    .bar .btn { margin-left: auto; height: 42px; padding: 0 18px; font-size: 13px; }
+    .mid { padding: 74px 4px 84px; }
+    .mid h1 { font-size: 32px; }
+    .mid p { font-size: 15.5px; margin-bottom: 26px; }
+    section { padding: 52px 0; }
+    h2 { font-size: 27px; }
+    .about, .cta { grid-template-columns: 1fr; gap: 28px; }
+    .about img, .cta img { height: 300px; }
+    .nums { gap: 14px; }
+    .num { font-size: 28px; }
+    .nums span { font-size: 12.5px; }
+    .serv .head { display: block; }
+    .serv .head p { margin-top: 12px; }
+    .cards { grid-template-columns: 1fr; gap: 14px; }
+    .form input { min-width: 0; width: 100%; }
+    .form .btn { width: 100%; }
+
+    .proj, .blt { grid-template-columns: 1fr; gap: 14px; }
+  }
+</style>
+
+<div class="hero">
+  <img src="/demo/sylvant/img/hero.jpg" alt="">
+  <div class="wrap">
+    <div class="bar">
+      <div class="logo">Sylvant</div>
+      <nav><a href="#about">About us</a><a href="#serv">Services</a><a href="#built">Built houses</a><a href="#proj">Project catalog</a><a href="#cta">Contacts</a></nav>
+      <div class="msg"><i>✈</i><i>✆</i><i>✉</i></div>
+      <a class="btn" href="#cta">Leave a request</a>
+    </div>
+  </div>
+  <div class="mid">
+    <h1>Land plot, mortgage and support</h1>
+    <p>We will help you select land in the Leningrad region, arrange a mortgage and build a house from foundation to turnkey finishing.</p>
+    <a class="ghost" href="#cta">Learn more</a>
+  </div>
+</div>
+
+<section id="about">
+  <div class="wrap about">
+    <div>
+      <h2>We have been building houses for 9 years<br>in the Leningrad region</h2>
+      <p class="lead">Since 2017, more than a hundred private houses, bathhouses and garages have been built. We carry out the construction ourselves: without subcontracting, with a fixed estimate and a weekly report from the site.</p>
+      <div class="nums">
+        <div><div class="num">104</div><span>houses commissioned since 2017</span></div>
+        <div><div class="num">7 years</div><span>warranty on construction</span></div>
+        <div><div class="num">0 ₽</div><span>additional payments above the estimate</span></div>
+      </div>
+    </div>
+    <img src="/demo/sylvant/img/facade.jpg" alt="">
+  </div>
+</section>
+
+<section class="serv" id="serv">
+  <div class="wrap">
+    <div class="head">
+      <h2>What do we take on?</h2>
+      <p>From searching for a site to the keys. At each stage there is one foreman and one contract.</p>
+    </div>
+    <div class="cards">
+      <div class="c"><b>EARTH</b><h3>Site selection</h3><p>We check the category of land, communications and entrance. We'll come out and look with you.</p></div>
+      <div class="c"><b>MONEY</b><h3>Mortgages and subsidies</h3><p>We prepare documents for family and IT mortgages and submit them to several banks at once.</p></div>
+      <div class="c"><b>PAPER</b><h3>Project and estimate</h3><p>Layout, engineer and estimate down to the ruble. The estimate is fixed in the contract.</p></div>
+      <div class="c"><b>CONSTRUCTION</b><h3>Foundation and box</h3><p>Slab, tape or piles according to the geology of the site. Masonry, roofing, windows.</p></div>
+      <div class="c"><b>NETWORKS</b><h3>Engineering networks</h3><p>Well, septic tank, electrical and heating. All with certificates and passports.</p></div>
+      <div class="c"><b>KEYS</b><h3>Finishing and delivery</h3><p>Finishing, cleaning, keys and a folder of documents for the house.</p></div>
+    </div>
+  </div>
+</section>
+
+
+<section id="proj">
+  <div class="wrap">
+    <div class="head">
+      <h2>Project catalog</h2>
+      <p>Ready-made plans that have already been built. We change any for a plot and a family.</p>
+    </div>
+    <div class="proj">
+      <div class="pj">
+        <h3>Coniferous</h3>
+        <div class="area">Single storey, 118 m²</div>
+        <ul>
+          <li>Bedrooms<b>3</b></li>
+          <li>Walls<b>Aerated concrete 400 mm</b></li>
+          <li>Roofing<b>fold</b></li>
+          <li>Timeline<b>5 months</b></li>
+        </ul>
+        <div class="from"><span>turnkey from</span>6 940 000 ₽</div>
+      </div>
+      <div class="pj">
+        <h3>Ladoga</h3>
+        <div class="area">One and a half floors, 152 m²</div>
+        <ul>
+          <li>Bedrooms<b>4</b></li>
+          <li>Walls<b>Ceramic block 380 mm</b></li>
+          <li>Roofing<b>Metal tiles</b></li>
+          <li>Timeline<b>7 months</b></li>
+        </ul>
+        <div class="from"><span>turnkey from</span>8 480 000 ₽</div>
+      </div>
+      <div class="pj">
+        <h3>Sosnovy Bor</h3>
+        <div class="area">Two floors, 196 m²</div>
+        <ul>
+          <li>Bedrooms<b>5</b></li>
+          <li>Walls<b>Aerated concrete 400 mm</b></li>
+          <li>Roofing<b>Flexible tiles</b></li>
+          <li>Timeline<b>9 months</b></li>
+        </ul>
+        <div class="from"><span>turnkey from</span>11 200 000 ₽</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="built" id="built">
+  <div class="wrap">
+    <div class="head">
+      <h2>Built houses</h2>
+      <p>The last objects of this year. We provide the address and contact details of the owners upon request, you can go and see.</p>
+    </div>
+    <div class="blt">
+      <div class="bl"><time>Delivered May 2026</time><h3>House 118 m², Vsevolozhsky district</h3><p>Slab, aerated concrete, seam. We found the plot ourselves and took out a family mortgage.</p></div>
+      <div class="bl"><time>Delivered in March 2026</time><h3>House 152 m², Toksovo</h3><p>Pile-grillage foundation due to peat. Well and septic tank included in price.</p></div>
+      <div class="bl"><time>Delivered in December 2025</time><h3>Bathhouse 48 m², Sertolovo</h3><p>Frame with 200 mm insulation, cedar trim. They built it in seven weeks.</p></div>
+      <div class="bl"><time>Delivered in September 2025</time><h3>House 196 m², Kirovsky district</h3><p>Two floors, the building site was shifted due to the forest protection zone.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="cta">
+  <div class="wrap cta">
+    <img src="/demo/sylvant/img/hand.jpg" alt="">
+    <div>
+      <h2>Calculation of a house in one day</h2>
+      <p>Leave your number: we will send you an estimate with the price per square meter, deadlines by stage and mortgage options for your case.</p>
+      <form class="form" onsubmit="return false">
+        <input type="text" placeholder="How to contact you">
+        <input type="tel" placeholder="Phone">
+        <button class="btn" type="submit">Get a quote</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Sylvant, Silvant LLC · Vsevolozhsk, Koltushskoe highway, 138</span>
+    <span>8 (812) 449-70-25 daily 9:00 – 20:00</span>
+  </div>
+</footer>
+<a class="stack-language" href="/demo/sylvant/" lang="ru" hreflang="ru" aria-label="Русский" title="Русский">RU</a>
