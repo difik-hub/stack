@@ -35,3 +35,12 @@ html.ck-on body{padding-bottom:64px}
 /* Ячейки сеток и полей не распирают колонку на узких экранах: у grid-элементов min-width по умолчанию auto. */
 .two>*,.fwrap>*,.frow>*,.form>*,.surface>*{min-width:0}
 input,select,textarea{min-width:0}
+
+.nav .stack-media-entry {
+  color: inherit;
+  font-weight: 700;
+  border-inline-start: 1px solid currentColor;
+  padding-inline-start: 12px;
+}
+.nav .stack-media-entry:hover { color: var(--accent); }
+.nav .stack-media-entry:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }

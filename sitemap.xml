@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://stackcomp.ru</loc></url>
+  <url><loc>https://stackcomp.ru/media</loc></url>
   <url><loc>https://stackcomp.ru/uslugi</loc></url>
   <url><loc>https://stackcomp.ru/avtomatizaciya</loc></url>
   <url><loc>https://stackcomp.ru/raboty</loc></url>
@@ -21,6 +22,7 @@
   <url><loc>https://stackcomp.ru/blog/skolko-stoit-internet-magazin</loc></url>
   <url><loc>https://stackcomp.ru/blog/pwa-prilozhenie-dlya-biznesa</loc></url>
   <url><loc>https://stackcomp.ru/en/</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://stackcomp.ru/en/media</loc></url>
   <url><loc>https://stackcomp.ru/en/uslugi</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://stackcomp.ru/en/avtomatizaciya</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://stackcomp.ru/en/raboty</loc><lastmod>2026-12-07</lastmod></url>
