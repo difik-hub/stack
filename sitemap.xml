@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://stackcomp.ru</loc></url>
+  <url><loc>https://stackcomp.ru/</loc></url>
   <url><loc>https://stackcomp.ru/media</loc></url>
   <url><loc>https://stackcomp.ru/uslugi</loc></url>
   <url><loc>https://stackcomp.ru/avtomatizaciya</loc></url>
@@ -42,4 +42,8 @@
   <url><loc>https://stackcomp.ru/en/blog/audit-sayta-chto-vhodit</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://stackcomp.ru/en/blog/skolko-stoit-internet-magazin</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://stackcomp.ru/en/blog/pwa-prilozhenie-dlya-biznesa</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://stackcomp.ru/nishi/telegram-bot-dlya-zapisi</loc></url>
+  <url><loc>https://stackcomp.ru/nishi/lending-dlya-reklamy</loc></url>
+  <url><loc>https://stackcomp.ru/en/nishi/telegram-bot-dlya-zapisi</loc></url>
+  <url><loc>https://stackcomp.ru/en/nishi/lending-dlya-reklamy</loc></url>
 </urlset>
